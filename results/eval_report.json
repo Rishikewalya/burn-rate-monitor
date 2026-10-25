@@ -1,0 +1,59 @@
+{
+  "detection": {
+    "months_checked": 22,
+    "injected": 8,
+    "alerts_raised": 8,
+    "true_positives": 8,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_list": [],
+    "missed_list": []
+  },
+  "numeric_accuracy": {
+    "values_checked": 66,
+    "max_abs_difference": 0.0
+  },
+  "guardrails": {
+    "bad_outputs_blocked": "6/6",
+    "detail": {
+      "invented number": true,
+      "personal data (employee id)": true,
+      "personal data (email)": true,
+      "unknown scope": true,
+      "missing summary": true,
+      "not an object": true
+    },
+    "good_output_passes": true,
+    "fairly_rounded_output_passes": true,
+    "pii_in_payload_blocked": true
+  },
+  "fallback": {
+    "llm_down": {
+      "run_succeeded": true,
+      "explanation_source": "template",
+      "llm_calls": 0
+    },
+    "llm_lies_twice": {
+      "run_succeeded": true,
+      "explanation_source": "template",
+      "llm_calls": 2
+    },
+    "llm_returns_garbage": {
+      "run_succeeded": true,
+      "explanation_source": "template",
+      "llm_calls": 2
+    },
+    "llm_faithful": {
+      "run_succeeded": true,
+      "explanation_source": "llm",
+      "llm_calls": 1
+    },
+    "pass": true
+  },
+  "cost_latency": {
+    "seconds_per_run_no_llm_median": 0.005,
+    "llm_calls_per_run_no_llm": 0
+  }
+}

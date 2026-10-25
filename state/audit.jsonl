@@ -1,0 +1,2 @@
+{"ts": "2026-10-25T15:53:12.282605+00:00", "as_of": "2025-12", "input": "21cfd447e7e70d1e", "severity": "critical", "n_findings": 2, "explanation_source": "template", "llm_calls": 0, "guardrail_problems": [], "dispatch": "sent", "channels": [["stdout", true], ["file", true]], "dry_run": false}
+{"ts": "2026-10-25T15:53:12.794941+00:00", "as_of": "2025-12", "input": "21cfd447e7e70d1e", "severity": "critical", "n_findings": 2, "explanation_source": "template", "llm_calls": 0, "guardrail_problems": [], "dispatch": "suppressed_duplicate", "channels": [], "dry_run": false}

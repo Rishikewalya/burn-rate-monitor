@@ -1,0 +1,50 @@
+# Burn Rate Monitor configuration. Everything here can be changed without touching code.
+
+connector:                # where the finance data comes from
+  type: excel             # excel | csv | "your_package.module:YourConnector"
+  path: data/company_finance.xlsx
+
+thresholds:               # deterministic rules decide severity, never the LLM
+  dept_variance_watch_pct: 10      # department spend this far over budget -> watch
+  dept_variance_critical_pct: 25   # ... -> critical
+  runway_watch_months: 12          # cash runway below this -> watch
+  runway_critical_months: 6        # ... -> critical
+
+llm:                      # the reasoning layer (explains WHY, never sets severity)
+  enabled: true           # false = always use the built-in template explanation
+  command: claude         # runs:  claude -p "<prompt>"
+  timeout_s: 90
+  retries: 1              # one retry if the answer fails the guardrail
+  env_map:                # copy CLAUDE_KEY into the variable the claude CLI reads
+    CLAUDE_KEY: CLAUDE_CODE_OAUTH_TOKEN
+
+guardrails:
+  number_tolerance_pct: 1.0        # numbers in the explanation must match computed metrics within this
+
+alerts:
+  dedupe: true                     # do not send the same alert twice
+  max_per_day: 5                   # rate limit
+  notify_on_ok: false              # send an "all clear" message too?
+
+approval:
+  critical_requires_approval: false   # true = critical alerts wait for `main.py approve`
+
+notifiers:                # where alerts go. Add as many as you like.
+  - type: stdout
+  - type: file
+    path: state/alerts.jsonl
+  # - type: slack
+  #   url_env: SLACK_WEBHOOK_URL
+  # - type: webhook
+  #   url_env: ALERT_WEBHOOK_URL
+  # - type: email
+  #   to: finance@example.com
+  #   from: burn-monitor@example.com
+  # - type: "my_package.my_module:MyNotifier"
+
+hooks:                    # plug-in points: "package.module:function" called with a dict
+  on_alert: []
+  on_run_complete: []
+  on_error: []
+
+state_dir: state
