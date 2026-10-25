@@ -91,6 +91,12 @@ so precision 1.00 / recall 1.00 shows that the plumbing and guardrails work, not
 company. The number check confirms every figure in the text exists in the computed metrics; it cannot prove a figure
 is attached to the right metric. Run it on your own history and tune `config.yaml` before relying on it.
 
+## What was and was not tested with the real `claude` CLI
+- **Tested:** the failure path against the real CLI (bad token -> 2 attempts -> template used -> run still succeeds, about 7 s worst case),
+  and the success path with mock LLM outputs (faithful, lying, malformed, personal data).
+- **Not tested:** a successful answer from a live model passing the guardrail. My account had no API credit.
+  If your key needs a different environment variable, change `llm.env_map` in `config.yaml`.
+
 ## Not done / next steps
 Real connectors (QuickBooks, Google Sheets), per-department thresholds, seasonality-aware budgets, multi-currency,
 and a test of the Docker image and the scheduled workflow (written but not executed in this repo's CI).

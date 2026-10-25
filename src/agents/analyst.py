@@ -68,6 +68,7 @@ def call_claude(prompt, cfg):
     if r.returncode != 0:
         raise RuntimeError("claude exited with code %d: %s"
                            % (r.returncode, (r.stderr or r.stdout or "").strip()[:200]))
+    return r.stdout
 
 
 def parse_json(text):
@@ -138,9 +139,11 @@ def analyze(metrics, findings, cfg, llm_fn=None):
             for _ in range(1 + int(cfg["llm"].get("retries", 1))):
                 try:
                     t0 = time.time()
-                    info["llm_calls"] += 1
-                    raw = fn(prompt + feedback)
-                    info["llm_seconds"] += time.time() - t0
+                    info["llm_calls"] += 1                      # count attempts, even failed ones
+                    try:
+                        raw = fn(prompt + feedback)
+                    finally:
+                        info["llm_seconds"] += time.time() - t0
                     out = parse_json(raw)
                     ok, problems = guardrail.validate(out, payload, tol)
                     if ok:
